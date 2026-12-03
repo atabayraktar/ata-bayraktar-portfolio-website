@@ -5,6 +5,11 @@
 @font-face { font-family: "Ata Logo"; src: url(data:font/woff2;base64,d09GMgABAAAAAASUABAAAAAACPAAAAQ5AAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhwbgQgcgVQGYD9TVEFUKgA8EQgKhRyESgsQAAE2AiQDHAQgBYQuByAMBxt6B1FUUJ6Q/TyMicz5sEZo4u4se0REUbjbxK/Mma+n7y144L/T/tw7U8BTWUl3HbCYRssH6xMAQvBwP+8vknxg0YIZluCblg6waCoDfeGYYaS009+rnLFwTwz4mOcBi0g+Zftcz7JtTgoGLDhB5sB40kEtUEVaLJWIO4xdXMaHI0A0AJAkQRJUoQQBIlVoo3R6U0skT/Z710jemvwbJFMB/0beZubdIBwqnSrCKuDjJAgnZVNBgxKSguDfgOAv8R9BIUgWISiSNM5B9zpWr4oeXkYdjdb8VG1dDhMlO9eGHW0XMPvIBIIEgjJHO/HtIbbrU6JENHXedoPrVSkzgREIJ7F2uUN2OSKUa2wDi7UKSVIVQoASSgWpP9MaOB95litg0uWLvoakUtMWXmymOQMPMuJPfxJlqP8kF8TjhReRVfk9aBRiNDwkPw+yydPC6RcqIAmAKCsaABIoIJlSO4eqDDPNl0z8EYT7ifEMAgAIIoLiAIQBiAUx4C2ICgCgAuCEIZhUiI/PyMhkzLFcIKMpzmAkIGply9ZXyc7Ik15/XRz5xhtRJ7/22u4jbnrOTXrjlbzLXn49Dzx74zZhrJJMlEhH3AcjT5RS1XaRKfvQaIyIWtpGUQOTobHByA9eNoyHu+4uA4GI485rHTUUGmSX+jLO6c7GzGey5rPmMp/7vjinOPfunKitcyccNrGwePjkyAlbt5u3HT6xuHDY+PwJy9tLvvIUFQ/mt992Wwf7J4uLPF8LuVo8jZZrjrr4yyu/PL3jhYHyfy+86i/xLebDOnv0qevLCCf0Pix95fjrr3zrIuf5CmFHimt+D+48MvnymZnkK+7O/iD7/bPeDx/pcZs6+vrNHa2rI2MtLktHf6+5vdcVNpZ92FVZleNt77yLd1dmXX0oV9ekXLaW2p9y8dN57zJJV7wTNtTtauHoHTC1criGx3DA1D7QF/+CXa7fR9LVj9oySofqbr19qL400zBK6m96pWz6WNv+246+zV3d1KRFtJ6wdzKmcspSU2foOg4ABBDfwFP9572yK67rt3BF+RL4oPcYgA+3F84TGpvqZuoPEEoCEHgJ4EKopJIhBG1xWNqqPz0qN7UqtMbvSF1BZuos4pNfpBEgTCMFgADPRfBSiEwEcL2IDcVCon/FUqzvxYoWd4pVBc4ThzDoE4UqkCshVKIlmqOY/yoYto+fl8kA3RorIxsXBye/ZRvMdAEbrGysqi2wcQhYY+JlYOPl46LboKlXo1Wdep0c7Px0ujU+29Sp0a5GgzY1rGz2aFbJwcaqQbtW7ax2jClHqxxjvjP6zeicaWWsVl3zIExs2s+7+p+saVCnQQPNEicbbWbL5njp3GwsLR7TL8DPSefloynj5Oe3yadDrVoOrlIQYFYDw3TrOd9dp3NYY2On2+DnUyswXricQtMXvESD9DtF8NiXeio=) format("woff2"); font-weight: 800; font-style: normal; font-display: block; }
 
 
+/* hero layout between sm and lg: "fold" = tall screens (unfolded foldables, portrait tablets) keep the stacked phone
+   layout with a bigger photo; "land" = short screens (phones in landscape) use the side-by-side desktop layout. */
+@custom-variant fold (@media (min-width: 640px) and (max-width: 1023.98px) and (min-height: 600px));
+@custom-variant land (@media (min-width: 640px) and (max-width: 1023.98px) and (max-height: 599.98px));
+
 @theme inline {
   --font-mono: var(--font-mono-src), ui-monospace, monospace;
   --font-logo: "Ata Logo", sans-serif;
