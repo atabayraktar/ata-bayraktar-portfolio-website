@@ -24,8 +24,8 @@
     "linkedin": "LinkedIn profili",
     "email": "E-posta gönder",
     "locationLabel": "Konum",
-    "info1": "5 yılı aşkın deneyimli, Yaşar Üniversitesi Bilgisayar Mühendisliği mezunu front-end geliştiriciyim. Ekiplere liderlik ettim, mimariler kurdum; React, Next.js ve TypeScript ile ürünler çıkardım.",
-    "info2": "Şimdi Claude Code ile full-stack geliştiriyorum: kendi multi-agent pipeline'larım, skill'lerim ve komutlarımla eksiksiz siteleri tek başıma, büyük ekip kalitesinde teslim ediyorum. Takım çalışmasına ve sahiplenmeye değer veriyorum."
+    "info1": "Yaşar Üniversitesi Bilgisayar Mühendisliği mezunuyum, 5 yıldan fazladır front-end geliştiriyorum. Ekip yönettim, proje mimarileri kurdum; React, Next.js ve TypeScript ile yayına çıkan ürünler geliştirdim.",
+    "info2": "Şimdi Claude Code ile full-stack çalışıyorum: kendi yazdığım multi-agent pipeline'lar, skill'ler ve komutlarla siteleri tasarımdan yayına tek başıma, büyük bir ekibin kalitesinde teslim ediyorum. Takım çalışmasına ve işi sahiplenmeye önem veririm."
   },
   "sections": {
     "experience": "deneyim",
@@ -79,7 +79,7 @@
     "next": "Sonraki",
     "brands": "Reklam modelleri",
     "did": "ne yaptım",
-    "client": "müşteri",
+    "client": "şirket",
     "status": "durum",
     "statusLive": "yayında",
     "zoom": "Görseli büyüt",

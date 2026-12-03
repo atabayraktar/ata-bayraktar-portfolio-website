@@ -28,7 +28,7 @@ The site is one page per language: [English](/en), [Turkish](/tr). Contact: atab
 - [K2 Hukuk](https://k2hukuk.com): law firm
 - [Sienna Art Studio](https://siennaartstudio.shop): Shopify theme redesign and admin panel
 - [Psikolog Gizem Sınmaz](https://pskgizemsinmaz.com): clinical psychologist, local SEO
-- [Rightsoft](https://rightsoft.co.uk/): UK software company
+- [Rightsoft](https://rightsoft.co.uk/): UK software company (previous version of the site)
 
 ## Links
 

@@ -13,7 +13,7 @@ export default async function Projects() {
   const item = (p: Project): Item => ({
     slug: p.slug, name: p.name, url: p.url, wip: p.status === "in-progress", stack: p.stack, at: p.at,
     role: p.role[l], period: p.period, note: p.note?.[l] ?? (p.url.startsWith("http") ? new URL(p.url).host.replace(/^www\./, "") : ""),
-    detail: p.detail?.[l], did: (projectDid[p.slug] ?? []).map((x) => x[l]), shot: p.shot !== false, logo: p.logo,
+    detail: p.detail?.[l], did: (projectDid[p.slug] ?? []).map((x) => x[l]), shot: p.shot !== false, logo: p.logo, also: p.also,
   });
   const groups: Group[] = [
     { key: "professional", title: s("professional"), items: projects.filter((p) => p.kind === "corporate").map(item) },

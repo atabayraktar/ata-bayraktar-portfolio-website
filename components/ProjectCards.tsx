@@ -18,7 +18,7 @@ const Gallery = dynamic(loadGallery, { ssr: false, loading: () => <span classNam
 
 export type Item = {
   slug: string; name: string; url: string; wip: boolean; stack: string[]; at?: string;
-  role: string; period: string; note: string; did: string[]; detail?: string; shot: boolean; logo?: string;
+  role: string; period: string; note: string; did: string[]; detail?: string; shot: boolean; logo?: string; also?: string[];
 };
 export type Labels = Record<"wip" | "role" | "period" | "stack" | "live" | "close" | "demo" | "prev" | "next" | "brands" | "adsHint" | "format" | "did" | "client" | "status" | "statusLive" | "zoom" | "closeZoom" | "gallery", string>;
 export type Group = { key: string; title: string; items: Item[] };
@@ -42,6 +42,10 @@ const slidesOf = (p: Item): Slide[] =>
           { src: `/projects/${p.slug}-desktop.webp`, alt: p.name, w: 1440, h: 900 },
           ...((extraShots as Record<string, unknown[]>)[p.slug] ?? []).map((_, i) => ({ src: `/projects/${p.slug}-x${i + 1}.webp`, alt: `${p.name} (${i + 2})`, w: 1440, h: 900 })),
           { src: `/projects/${p.slug}-mobile.webp`, alt: `${p.name} (mobile)`, w: 780, h: 1688 },
+          ...(p.also ?? []).flatMap((s) => [
+            { src: `/projects/${s}-desktop.webp`, alt: `${p.name} (${s})`, w: 1440, h: 900 },
+            { src: `/projects/${s}-mobile.webp`, alt: `${p.name} (${s}, mobile)`, w: 780, h: 1688 },
+          ]),
         ]
       : [];
 

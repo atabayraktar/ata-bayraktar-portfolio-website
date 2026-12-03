@@ -24,7 +24,7 @@
     "linkedin": "LinkedIn profile",
     "email": "Send an email",
     "locationLabel": "Location",
-    "info1": "Front-end developer with 5+ years of experience and a Computer Engineering degree from Yaşar University. I've led teams, set up architectures and shipped products with React, Next.js and TypeScript.",
+    "info1": "I'm a computer engineer from Yaşar University and I've been building front ends for over five years. I've led teams, set up project architectures and shipped products with React, Next.js and TypeScript.",
     "info2": "Now I build full-stack with Claude Code, using my own multi-agent pipelines, skills and commands to deliver complete websites solo, with big-team quality. I value teamwork and ownership."
   },
   "sections": {
@@ -79,7 +79,7 @@
     "next": "Next",
     "brands": "Ad models",
     "did": "what I did",
-    "client": "client",
+    "client": "company",
     "status": "status",
     "statusLive": "live",
     "zoom": "Enlarge image",

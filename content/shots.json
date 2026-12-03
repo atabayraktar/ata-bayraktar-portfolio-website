@@ -6,6 +6,5 @@
   "sienna-art-studio": [{ "path": "/collections/all" }, { "path": "/products/tiffany-table-lamp" }, { "y": 900 }],
   "postacilar-yapi": [{ "path": "/projelerimiz/" }, { "path": "/postacilar-nova/" }, { "y": 900 }],
   "ekin-nohutcu": [{ "path": "/projects" }, { "path": "/about-me" }, { "y": 900 }],
-  "rightsoft": [{ "path": "/work" }, { "path": "/work/neva-togg" }, { "y": 1800 }],
   "dentilion": [{ "path": "/hizmetler" }, { "y": 900 }, { "path": "/hizmetler/implant-tedavisi" }]
 }
