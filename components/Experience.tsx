@@ -6,6 +6,7 @@ import { projects } from "@/content/projects";
 import Section from "./Section";
 import Reveal from "./Reveal";
 import ProjectLink from "./ProjectLink";
+import MobileSwiper from "./MobileSwiper";
 
 export default async function Experience() {
   const t = await getTranslations();
@@ -21,7 +22,7 @@ export default async function Experience() {
     return (
       <li key={`${b.slug}-${i}`}>
         <ProjectLink slug={b.slug} className="neon flex h-full items-center gap-3 rounded-sharp border border-line bg-raised/70 p-2">
-          <span className="frame block size-14 shrink-0">
+          <span className="frame block size-11 shrink-0 lg:size-14">
             {img
               ? <Image src={img} alt="" fill sizes="56px" className={logo ? "bg-[#f2f0ec] object-contain p-1" : "object-cover object-top"} />
               : <span className="flex size-full items-center justify-center text-signal" aria-hidden>{name.split(/[\s/]+/).map((w) => w[0]).join("").slice(0, 2)}</span>}
@@ -55,9 +56,17 @@ export default async function Experience() {
               {c.groups?.map((g, gi) => (
                 <div key={gi} className="mt-6">
                   {g.label && <p className="mono mb-2 font-semibold"><span className="text-signal" aria-hidden>&gt; </span>{g.label}</p>}
-                  <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,14.5rem),16rem))] gap-3">
+                  <ul className={`gap-3 lg:grid lg:grid-cols-[repeat(auto-fill,minmax(min(100%,14.5rem),16rem))] ${g.boxes.length > 4 ? "hidden" : "grid grid-cols-2"}`}>
                     {g.boxes.map(mini)}
                   </ul>
+                  {/* below lg, a long list becomes a swiper of 2x2 pages; short ones stay a two-column grid (above) */}
+                  {g.boxes.length > 4 && (
+                    <MobileSwiper>
+                      {Array.from({ length: Math.ceil(g.boxes.length / 4) }, (_, pg) => (
+                        <ul key={pg} className="grid grid-cols-2 gap-3">{g.boxes.slice(pg * 4, pg * 4 + 4).map((b, i) => mini(b, pg * 4 + i))}</ul>
+                      ))}
+                    </MobileSwiper>
+                  )}
                 </div>
               ))}
             </div>

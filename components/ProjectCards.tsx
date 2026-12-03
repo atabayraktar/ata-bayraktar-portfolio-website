@@ -10,6 +10,7 @@ import GlyphTile from "./GlyphTile";
 import Modal from "./Modal";
 import { CloseButton } from "./ContactModal";
 import WipTag from "./WipTag";
+import MobileSwiper from "./MobileSwiper";
 import type { Slide } from "./Gallery";
 
 // Swiper only lives inside the project modal: keep it out of the first load and fetch it on the first interaction.
@@ -111,7 +112,8 @@ function Detail({ p, l, onClose, nav }: { p: Item; l: Labels; onClose: () => voi
         <h2 id="project-title" className="text-[1.25rem]"><span className="text-signal" aria-hidden>&gt; </span>{p.name}</h2>
         {p.wip && <WipTag label={l.wip} />}
         {/* previous / next project without closing the modal; on wide screens these move outside the sheet (OutsideNav) */}
-        <div className="flex items-center gap-2 sm:ml-auto sm:mr-2 min-[1320px]:hidden">
+        {/* phones: always on its own line under the title, whatever the title's length */}
+        <div className="flex items-center gap-2 max-sm:basis-full sm:ml-auto sm:mr-2 min-[1320px]:hidden">
           {arrow("prev")}
           <span className="mono min-w-[5ch] text-center text-ash" aria-live="polite">{nav.pos}/{nav.total}</span>
           {arrow("next")}
@@ -181,27 +183,30 @@ export default function ProjectCards({ groups, labels }: { groups: Group[]; labe
     prev: () => setCur(all[(at - 1 + all.length) % all.length]),
     next: () => setCur(all[(at + 1) % all.length]),
   };
+  const card = (p: Item) => (
+    <button type="button" aria-haspopup="dialog" onClick={() => { setCur(p); setOpen(true); }} className="zoom-host row neon flex w-full flex-col pb-3 pr-2 pt-2 text-left">
+      <span className="frame block aspect-[16/10]"><Art p={p} sizes="(max-width:639px) 100vw, (max-width:1023px) 50vw, 33vw" /></span>
+      <span className="mt-3 flex items-baseline justify-between gap-3">
+        <span className="font-semibold [overflow-wrap:anywhere]">{p.name}</span>
+        {p.wip && <WipTag label={labels.wip} />}
+      </span>
+      <span className="mono mt-1 line-clamp-3 min-h-[3lh] text-ash">{p.note}</span>
+      <span className="mono mt-auto line-clamp-2 pt-2 text-signal/80">{p.stack.join(" · ")}</span>
+    </button>
+  );
   return (
     <>
       <div className="flex flex-col gap-12">
         {groups.map((g) => (
           <div key={g.key}>
             <h3 className="mb-5 text-[1rem]"><span className="text-signal" aria-hidden>&gt; </span>{g.title}</h3>
-            <ul className="grid grid-cols-1 gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-              {g.items.map((p) => (
-                <li key={p.slug} id={`project-${p.slug}`} className="flex scroll-mt-28 rounded-sharp">
-                  <button type="button" aria-haspopup="dialog" onClick={() => { setCur(p); setOpen(true); }} className="zoom-host row neon flex w-full flex-col pb-3 pr-2 pt-2 text-left">
-                    <span className="frame block aspect-[16/10]"><Art p={p} sizes="(max-width:639px) 100vw, (max-width:1023px) 50vw, 33vw" /></span>
-                    <span className="mt-3 flex items-baseline justify-between gap-3">
-                      <span className="font-semibold [overflow-wrap:anywhere]">{p.name}</span>
-                      {p.wip && <WipTag label={labels.wip} />}
-                    </span>
-                    <span className="mono mt-1 line-clamp-3 min-h-[3lh] text-ash">{p.note}</span>
-                    <span className="mono mt-auto line-clamp-2 pt-2 text-signal/80">{p.stack.join(" · ")}</span>
-                  </button>
-                </li>
-              ))}
+            <ul className="hidden grid-cols-3 gap-x-5 gap-y-8 lg:grid">
+              {g.items.map((p) => <li key={p.slug} id={`project-${p.slug}`} data-project={p.slug} className="flex scroll-mt-28 rounded-sharp">{card(p)}</li>)}
             </ul>
+            {/* phones and small tablets: one auto-rotating swiper per group, two cards side by side in landscape */}
+            <MobileSwiper auto twoUp slugs={g.items.map((p) => [p.slug])}>
+              {g.items.map((p) => <div key={p.slug} data-project={p.slug} className="flex h-full rounded-sharp">{card(p)}</div>)}
+            </MobileSwiper>
           </div>
         ))}
       </div>
