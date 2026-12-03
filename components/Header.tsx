@@ -101,9 +101,12 @@ export default function Header() {
             aria-controls="menu-panel"
             onClick={() => { setOpen((o) => !o); setFlick(true); }}
             onAnimationEnd={() => setFlick(false)}
-            className={`mono min-h-11 min-w-11 px-1 neon-t text-ash min-[720px]:hidden ${flick ? "flick" : ""}`}
+            aria-label={open ? t("close") : t("menu")}
+            data-open={open ? "" : undefined}
+            className={`burger neon-t relative inline-flex min-h-11 min-w-11 items-center justify-center text-ash min-[720px]:hidden ${flick ? "flick" : ""}`}
           >
-            {open ? t("close") : t("menu")}
+            {/* two bars that slide together and cross into an X */}
+            <span aria-hidden /><span aria-hidden />
           </button>
         </div>
       </div>

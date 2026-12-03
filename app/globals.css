@@ -61,6 +61,16 @@ h1, h2, h3 { font-weight: 700; line-height: 1.3; }
 @keyframes tube { 0% { opacity: 0.5; } 30% { opacity: 1; } 55% { opacity: 0.6; } 100% { opacity: 1; } }
 .mono { font-size: 0.8125rem; }
 
+/* mobile menu toggle: two bars meet in the middle, then rotate into an X (and back in reverse) */
+.burger span { position: absolute; left: 50%; top: 50%; width: 22px; height: 2px; margin: -1px 0 0 -11px; border-radius: 1px; background: currentColor;
+  transition: translate 180ms ease 180ms, rotate 180ms ease, box-shadow 150ms; }
+.burger span:first-child { translate: 0 -4px; }
+.burger span:last-child { translate: 0 4px; }
+.burger[data-open] span { translate: 0 0; rotate: 45deg; transition: translate 180ms ease, rotate 180ms ease 180ms, box-shadow 150ms; }
+.burger[data-open] span:last-child { rotate: -45deg; }
+.burger:hover span, .burger:focus-visible span { box-shadow: 0 0 4px rgb(224 170 255 / 0.9), 0 0 10px rgb(176 38 255 / 0.8); }
+@media (prefers-reduced-motion: reduce) { .burger span { transition: none !important; } }
+
 /* caret */
 .caret {
   display: inline-block; width: 0.55em; height: 1.1em; margin-left: 0.2em;
