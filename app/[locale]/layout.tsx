@@ -22,7 +22,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const image = { url: `/og/${l}.png`, width: 1200, height: 630, alt: title, type: "image/png" };
   return {
     metadataBase: new URL(site.url),
-    title,
+    // tab shows just the logo word; share cards (openGraph/twitter below) keep the full title
+    title: "ata",
     description,
     applicationName: site.name,
     authors: [{ name: site.name, url: site.url }],

@@ -8,7 +8,7 @@ import { site } from "@/content/site";
  */
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: site.name,
+  title: "ata",
   robots: { index: false, follow: true },
   alternates: { canonical: "/en" },
 };
