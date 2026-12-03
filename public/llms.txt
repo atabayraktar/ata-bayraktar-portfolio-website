@@ -1,0 +1,38 @@
+# Ata Bayraktar
+
+> Front-end developer from Çanakkale, Türkiye, with 5+ years of experience and a Computer Engineering degree from Yaşar University. Builds websites end to end: design, development, SEO and hosting, now full-stack with Claude Code using his own multi-agent pipelines. Available for freelance website projects (corporate sites, portfolios, e-commerce, Shopify, redesigns).
+
+The site is one page per language: [English](/en), [Turkish](/tr). Contact: atabayraktar17@gmail.com.
+
+## Services
+
+- Website design and development (Next.js, React, TypeScript, Tailwind CSS)
+- Website redesigns and performance / SEO work
+- Shopify theme development (Liquid) and store setup
+- Hosting, custom domain and company e-mail setup (Firebase, Vercel)
+
+## Experience
+
+- Freelance Full Stack Web Developer, self-employed (Feb 2026 – present)
+- Front-End Developer, KızlarSoruyor / GirlsAskGuys (Sep 2024 – Feb 2026): ASP.NET MVC, JavaScript, Sass; ad models site with Next.js and Redux
+- Lead Front-End Developer, Appcent (Mar 2021 – Aug 2023): PınarOnline, Unishop, Lightnift, Beymen admin panels (Next.js, React, Redux Toolkit, AWS)
+- Full-Stack Intern, OpenPayd (formerly Codespace) (Jun – Aug 2019)
+
+## Selected projects
+
+- [KızlarSoruyor](https://kizlarsoruyor.com): Q&A platform (corporate)
+- [PınarOnline](https://pinaronline.com): e-commerce (corporate, at Appcent)
+- [Unishop](https://unishopturkiye.com): e-commerce (corporate, at Appcent)
+- [Vision Detail](https://visiondetail.com.tr): product catalogue, static site on Firebase
+- [nip Mimarlık](https://nipmimarlik.com): architecture studio
+- [K2 Hukuk](https://k2hukuk.com): law firm
+- [Sienna Art Studio](https://siennaartstudio.shop): Shopify theme redesign and admin panel
+- [Psikolog Gizem Sınmaz](https://pskgizemsinmaz.com): clinical psychologist, local SEO
+- [Rightsoft](https://rightsoft.co.uk/): UK software company
+
+## Links
+
+- [GitHub](https://github.com/atabayraktar)
+- [LinkedIn](https://www.linkedin.com/in/ata-bayraktar/)
+- [CV (English, PDF)](/cv/ata-bayraktar-cv-en.pdf)
+- [CV (Turkish, PDF)](/cv/ata-bayraktar-cv-tr.pdf)

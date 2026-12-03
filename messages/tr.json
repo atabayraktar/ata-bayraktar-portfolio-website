@@ -1,0 +1,130 @@
+{
+  "meta": {
+    "title": "Ata Bayraktar — Front-end geliştirici, web tasarım ve geliştirme",
+    "description": "Çanakkale'den front-end geliştirici. Web sitesi tasarımı ve geliştirme, site yenileme ve Shopify geliştirme. KızlarSoruyor, Appcent, PınarOnline, Unishop."
+  },
+  "nav": {
+    "experience": "deneyim",
+    "education": "eğitim",
+    "stack": "teknolojiler",
+    "projects": "projeler",
+    "menu": "menü",
+    "close": "kapat",
+    "lang": "Dil",
+    "skip": "İçeriğe geç",
+    "primary": "Ana menü",
+    "top": "Yukarı çık"
+  },
+  "hero": {
+    "location": "Çanakkale, TR",
+    "cta": "PROJE BAŞLAT",
+    "portraitAlt": "Ata Bayraktar portresi",
+    "cv": "CV indir (PDF)",
+    "github": "GitHub profili",
+    "linkedin": "LinkedIn profili",
+    "email": "E-posta gönder",
+    "locationLabel": "Konum",
+    "info1": "5 yılı aşkın deneyimli, Yaşar Üniversitesi Bilgisayar Mühendisliği mezunu front-end geliştiriciyim. Ekiplere liderlik ettim, mimariler kurdum; React, Next.js ve TypeScript ile ürünler çıkardım.",
+    "info2": "Şimdi Claude Code ile full-stack geliştiriyorum: kendi multi-agent pipeline'larım, skill'lerim ve komutlarımla eksiksiz siteleri tek başıma, büyük ekip kalitesinde teslim ediyorum. Takım çalışmasına ve sahiplenmeye değer veriyorum."
+  },
+  "sections": {
+    "experience": "deneyim",
+    "education": "eğitim",
+    "certificates": "sertifikalar",
+    "stack": "teknolojiler",
+    "projects": "projeler",
+    "professional": "profesyonel projeler",
+    "freelance": "serbest projeler"
+  },
+  "exp": {
+    "lead": "lider",
+    "stack": "teknolojiler",
+    "ads": "14 marka için reklam modelleri",
+    "projects": "orada yapılanlar"
+  },
+  "education": {
+    "school": "Üniversite",
+    "degree": "Bilgisayar Mühendisliği, Lisans",
+    "years": "Eylül 2016 – Ağustos 2020",
+    "certs": "sertifikalar",
+    "languages": "Diller",
+    "heading": "eğitim",
+    "courses": "Dersler: nesne yönelimli programlama, veritabanı sistemleri, yapay zeka, siber güvenlik, optimizasyon.",
+    "cert": "ISO/IEC 27001 & 27701",
+    "certMeta": "Udemy · 2026",
+    "at": "Yaşar Üniversitesi",
+    "certTitle": "Bilgi Güvenliği ve Gizlilik Yönetimi (Siber Güvenlik)"
+  },
+  "stack": {
+    "frontend": "front-end",
+    "backend": "back-end & bulut",
+    "ai": "yapay zekâ & iş akışı"
+  },
+  "projects": {
+    "pro": "Kurumsal çalışmalar",
+    "free": "Serbest projeler",
+    "at": "at",
+    "live": "Canlı Siteyi Aç",
+    "wip": "yapım aşamasında",
+    "visit": "Siteyi aç",
+    "altDesktop": "{name} web sitesi, masaüstü görünümü",
+    "altMobile": "{name} web sitesi, mobil görünümü",
+    "open": "{name} aç",
+    "role": "rol",
+    "period": "dönem",
+    "stack": "teknoloji",
+    "close": "Kapat",
+    "demo": "Demoyu Aç",
+    "prev": "Önceki",
+    "next": "Sonraki",
+    "brands": "Reklam modelleri",
+    "did": "ne yaptım",
+    "client": "müşteri",
+    "status": "durum",
+    "statusLive": "yayında",
+    "zoom": "Görseli büyüt",
+    "closeZoom": "Görseli kapat",
+    "gallery": "Ekran görüntüleri",
+    "adsHint": "Bir reklama tıkla, detayını gör",
+    "format": "format"
+  },
+  "modal": {
+    "title": "Serbest proje başlat",
+    "intro": "İhtiyacını anlat. 24 saat içinde dönüş yaparım.",
+    "name": "isim",
+    "email": "e-posta",
+    "message": "mesaj",
+    "send": "Gönder",
+    "sending": "Gönderiliyor",
+    "sent": "gönderildi. 24 saat içinde dönüş yapacağım.",
+    "error": "Mesaj gönderilemedi.",
+    "mailto": "Bunun Yerine E-posta ile Yaz",
+    "close": "Kapat",
+    "errName": "Lütfen isminizi girin.",
+    "errEmail": "Lütfen geçerli bir e-posta girin.",
+    "errMessage": "Lütfen en az 10 karakter yazın.",
+    "qType": "nasıl bir site?",
+    "qScope": "neye ihtiyacın var?",
+    "qTime": "zaman planı",
+    "optional": "opsiyonel",
+    "o": {
+      "corporate": "Kurumsal",
+      "ecommerce": "E-ticaret",
+      "portfolio": "Portfolyo / kişisel",
+      "other": "Diğer",
+      "new": "Yeni site",
+      "redesign": "Yenileme",
+      "shopify": "Shopify mağaza",
+      "maintenance": "Güncelleme / bakım",
+      "asap": "En kısa sürede",
+      "month": "1 ay içinde",
+      "quarter": "1–3 ay",
+      "flexible": "Esnek"
+    },
+    "contactTitle": "İletişim",
+    "contactIntro": "Proje şart değil, merhaba demek de yeter. 24 saat içinde dönerim."
+  },
+  "footer": {
+    "brand": "Ata Bayraktar tarafından yapıldı"
+  }
+}

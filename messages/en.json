@@ -1,0 +1,130 @@
+{
+  "meta": {
+    "title": "Ata Bayraktar — Front-end developer, web design and development",
+    "description": "Front-end developer based in Çanakkale, Turkey. Website design and development, website redesigns and Shopify development. KızlarSoruyor, Appcent, PınarOnline, Unishop."
+  },
+  "nav": {
+    "experience": "experience",
+    "education": "education",
+    "stack": "stack",
+    "projects": "projects",
+    "menu": "menu",
+    "close": "close",
+    "lang": "Language",
+    "skip": "Skip to content",
+    "primary": "Primary",
+    "top": "Back to top"
+  },
+  "hero": {
+    "location": "Çanakkale, TR",
+    "cta": "START PROJECT",
+    "portraitAlt": "Ata Bayraktar portrait",
+    "cv": "Download CV (PDF)",
+    "github": "GitHub profile",
+    "linkedin": "LinkedIn profile",
+    "email": "Send an email",
+    "locationLabel": "Location",
+    "info1": "Front-end developer with 5+ years of experience and a Computer Engineering degree from Yaşar University. I've led teams, set up architectures and shipped products with React, Next.js and TypeScript.",
+    "info2": "Now I build full-stack with Claude Code, using my own multi-agent pipelines, skills and commands to deliver complete websites solo, with big-team quality. I value teamwork and ownership."
+  },
+  "sections": {
+    "experience": "experience",
+    "education": "education",
+    "certificates": "certificates",
+    "stack": "stack",
+    "projects": "projects",
+    "professional": "professional projects",
+    "freelance": "freelance projects"
+  },
+  "exp": {
+    "lead": "lead",
+    "stack": "stack",
+    "ads": "ad models for 14 brands",
+    "projects": "projects there"
+  },
+  "education": {
+    "school": "University",
+    "degree": "B.Sc. Computer Engineering",
+    "years": "Sep 2016 – Aug 2020",
+    "certs": "certificates",
+    "languages": "Languages",
+    "heading": "education",
+    "courses": "Coursework: object-oriented programming, database systems, artificial intelligence, cybersecurity, optimization.",
+    "cert": "ISO/IEC 27001 & 27701",
+    "certMeta": "Udemy · 2026",
+    "at": "Yaşar University",
+    "certTitle": "Information Security & Privacy Management (Cybersecurity)"
+  },
+  "stack": {
+    "frontend": "front-end",
+    "backend": "back-end & cloud",
+    "ai": "ai & workflow"
+  },
+  "projects": {
+    "pro": "Professional work",
+    "free": "Freelance",
+    "at": "at",
+    "live": "Visit Live Site",
+    "wip": "in progress",
+    "visit": "Visit site",
+    "altDesktop": "{name} website, desktop view",
+    "altMobile": "{name} website, mobile view",
+    "open": "Open {name}",
+    "role": "role",
+    "period": "period",
+    "stack": "stack",
+    "close": "Close",
+    "demo": "Open Demo",
+    "prev": "Previous",
+    "next": "Next",
+    "brands": "Ad models",
+    "did": "what I did",
+    "client": "client",
+    "status": "status",
+    "statusLive": "live",
+    "zoom": "Enlarge image",
+    "closeZoom": "Close image",
+    "gallery": "Screenshots",
+    "adsHint": "Pick an ad to see its details",
+    "format": "format"
+  },
+  "modal": {
+    "title": "Start a freelance project",
+    "intro": "Tell me what you need. I reply within 24 hours.",
+    "name": "name",
+    "email": "email",
+    "message": "message",
+    "send": "Send",
+    "sending": "Sending",
+    "sent": "sent. I'll reply within 24 hours.",
+    "error": "Could not send the message.",
+    "mailto": "Write by Email Instead",
+    "close": "Close",
+    "errName": "Please enter your name.",
+    "errEmail": "Please enter a valid email.",
+    "errMessage": "Please write at least 10 characters.",
+    "qType": "what kind of site?",
+    "qScope": "what do you need?",
+    "qTime": "timeline",
+    "optional": "optional",
+    "o": {
+      "corporate": "Corporate",
+      "ecommerce": "E-commerce",
+      "portfolio": "Portfolio / personal",
+      "other": "Other",
+      "new": "New site",
+      "redesign": "Redesign",
+      "shopify": "Shopify store",
+      "maintenance": "Updates / maintenance",
+      "asap": "As soon as possible",
+      "month": "Within a month",
+      "quarter": "1–3 months",
+      "flexible": "Flexible"
+    },
+    "contactTitle": "Contact",
+    "contactIntro": "No project needed, a simple hello is fine. I reply within 24 hours."
+  },
+  "footer": {
+    "brand": "built by Ata Bayraktar"
+  }
+}
