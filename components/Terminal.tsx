@@ -416,6 +416,8 @@ export default function Terminal({ className = "" }: { className?: string }) {
         ) : (
           <label className="mt-1 flex items-center gap-2">
             <span className="tn shrink-0">{vaultOn ? "vault" : "ata"} <span className="text-signal">&gt;</span></span>
+            {/* the input is really 16px (iOS Safari zooms into anything smaller) and scaled down to the terminal's size */}
+            <span className="term-input-box relative min-w-0 flex-1">
             <input
               ref={field}
               value={input}
@@ -426,8 +428,9 @@ export default function Terminal({ className = "" }: { className?: string }) {
               autoCapitalize="none"
               spellCheck={false}
               placeholder={vaultOn ? "1–100" : lines.length ? "/help" : ""}
-              className="term-input min-w-0 flex-1 bg-transparent text-bone outline-none placeholder:text-ash/35"
+              className="term-input bg-transparent text-bone outline-none placeholder:text-ash/35"
             />
+            </span>
           </label>
         )}
       </div>

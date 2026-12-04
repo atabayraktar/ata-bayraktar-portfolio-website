@@ -290,6 +290,11 @@ html[data-switching] #main { opacity: 0.35; }
 .tn-link { color: var(--color-bone); text-decoration: underline; text-decoration-color: rgb(224 170 255 / 0.4); text-underline-offset: 3px; }
 .tn-link:hover, .tn-link:focus-visible { color: var(--neon); text-shadow: var(--glow-t); text-decoration-color: var(--neon); outline: none; }
 .term-input { caret-color: var(--neon); }
+/* iOS Safari zooms (and pans sideways) into any focused input under 16px. The prompt input is 16px for real,
+   scaled to the terminal's 0.78rem text: 0.78rem / 16px = 0.78, and 1 / 0.78 = 128.2% width to fill the row. */
+.term-input-box { height: 1.65em; }
+.term-input { position: absolute; left: 0; top: 50%; width: 128.2%; padding: 0; font-size: 16px; line-height: 1.2;
+  transform: translateY(-50%) scale(0.78); transform-origin: left center; }
 /* the terminal shows its own focus (neon caret / glowing frame), so no generic outline box inside it */
 .term-input:focus-visible, .term [aria-label="snake"]:focus-visible { outline: none; }
 .term:focus-within { border-color: rgb(224 170 255 / 0.85); }
