@@ -29,8 +29,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     authors: [{ name: site.name, url: site.url }],
     creator: site.name,
     keywords: l === "tr"
-      ? ["Ata Bayraktar", "front-end geliştirici", "web tasarım", "web sitesi yaptırma", "Next.js", "React", "Shopify geliştirici", "SEO", "Çanakkale"]
-      : ["Ata Bayraktar", "front-end developer", "web design", "website development", "Next.js", "React", "Shopify developer", "SEO", "Turkey"],
+      ? ["Ata Bayraktar", "full stack geliştirici", "front-end geliştirici", "web tasarım", "web sitesi yaptırma", "Next.js", "React", "Shopify geliştirici", "SEO", "Çanakkale"]
+      : ["Ata Bayraktar", "full stack developer", "front-end developer", "web design", "website development", "Next.js", "React", "Shopify developer", "SEO", "Turkey"],
     alternates: {
       canonical: `/${l}`,
       languages: { en: "/en", tr: "/tr", "x-default": "/en" },
