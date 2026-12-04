@@ -13,8 +13,8 @@ const DIRS: Record<string, P> = {
   ArrowRight: { x: 1, y: 0 }, d: { x: 1, y: 0 },
 };
 const COPY = {
-  en: { help: "arrows / wasd / swipe · q to quit", touchHelp: "swipe to steer · ✕ to quit", score: "score", best: "best", start: "press an arrow (or swipe) to start", touchStart: "swipe to start", quit: "quit snake" },
-  tr: { help: "oklar / wasd / kaydır · çıkmak için q", touchHelp: "yön için kaydır · çıkmak için ✕", score: "skor", best: "rekor", start: "başlamak için bir ok tuşuna bas (ya da kaydır)", touchStart: "başlamak için kaydır", quit: "yılandan çık" },
+  en: { help: "arrows / wasd / swipe · q to quit", touchHelp: "swipe to steer · ✕ to quit", score: "score", best: "best", start: "press an arrow (or swipe) to start", touchStart: "tap start, then swipe to steer", go: "start", quit: "quit snake" },
+  tr: { help: "oklar / wasd / kaydır · çıkmak için q", touchHelp: "yön için kaydır · çıkmak için ✕", score: "skor", best: "rekor", start: "başlamak için bir ok tuşuna bas (ya da kaydır)", touchStart: "başla'ya bas, sonra kaydırarak yönlendir", go: "başla", quit: "yılandan çık" },
 };
 const isTouch = () => window.matchMedia("(pointer: coarse)").matches;
 const freeCell = (snake: P[]): P => {
@@ -42,9 +42,9 @@ export default function TerminalSnake({ loc, onExit }: { loc: "tr" | "en"; onExi
     exit.current(g.score);
   }, [g.over, g.score, best]);
 
-  // touch screens: swipes steer the snake, so the page must not scroll until the game is closed
+  // touch screens: swipes steer the snake, so once it starts the page must not scroll until the game is closed
   useEffect(() => {
-    if (!touch) return;
+    if (!touch || !g.started) return;
     const html = document.documentElement;
     const prev = [html.style.overflow, html.style.overscrollBehavior, document.body.style.overflow];
     html.style.overflow = "hidden";
@@ -56,11 +56,21 @@ export default function TerminalSnake({ loc, onExit }: { loc: "tr" | "en"; onExi
       document.removeEventListener("touchmove", block);
       [html.style.overflow, html.style.overscrollBehavior, document.body.style.overflow] = prev;
     };
-  }, [touch]);
+  }, [touch, g.started]);
+
+  // touch screens start with a button: it closes the keyboard left over from typing /snake,
+  // brings the board to the middle of the screen, and only then locks the page and starts
+  const start = () => {
+    (document.activeElement as HTMLElement | null)?.blur();
+    box.current?.scrollIntoView({ block: "center" });
+    setG((s) => ({ ...s, started: true }));
+  };
 
   useEffect(() => {
-    box.current?.focus({ preventScroll: true });
+    if (!touch) box.current?.focus({ preventScroll: true });
+    let started = false;
     const turn = (d: P) => {
+      if (touch && !started) return; // on touch only the start button starts
       const cur = queued.current ?? dir.current;
       if (d.x === -cur.x && d.y === -cur.y) return; // no reversing into yourself
       queued.current = d;
@@ -87,6 +97,7 @@ export default function TerminalSnake({ loc, onExit }: { loc: "tr" | "en"; onExi
       if (queued.current) { dir.current = queued.current; queued.current = null; }
       const d = dir.current;
       setG((s) => {
+        started = s.started;
         if (!s.started || s.over) return s;
         const h = s.snake[0];
         const n = { x: (h.x + d.x + W) % W, y: (h.y + d.y + H) % H };
@@ -97,7 +108,7 @@ export default function TerminalSnake({ loc, onExit }: { loc: "tr" | "en"; onExi
       });
     }, TICK);
     return () => { clearInterval(id); window.removeEventListener("keydown", onKey); el.removeEventListener("touchstart", ts); el.removeEventListener("touchend", te); };
-  }, []);
+  }, [touch]);
 
   const rows: React.ReactNode[] = [];
   for (let y = 0; y < H; y++) {
@@ -123,14 +134,23 @@ export default function TerminalSnake({ loc, onExit }: { loc: "tr" | "en"; onExi
               type="button"
               aria-label={c.quit}
               onClick={() => setG((s) => ({ ...s, over: true }))}
-              className="-my-2 -mr-2 flex h-9 w-9 items-center justify-center border border-signal/40 text-bone active:bg-signal/20"
+              className="mb-1 flex h-8 w-8 items-center justify-center border border-signal/40 text-bone active:bg-signal/20"
             >
               ✕
             </button>
           )}
         </span>
       </div>
-      <div className="term-snake my-1 whitespace-pre border border-signal/30 px-2 py-1 leading-[1.15] tracking-[0.25em]">{rows}</div>
+      <div className="relative my-1">
+        <div className="term-snake whitespace-pre border border-signal/30 px-2 py-1 leading-[1.15] tracking-[0.25em]">{rows}</div>
+        {touch && !g.started && (
+          <div className="absolute inset-0 flex items-center justify-center bg-black/60">
+            <button type="button" onClick={start} className="tn border border-signal/60 bg-black px-6 py-2 text-[0.9rem] tracking-[0.2em] active:bg-signal/20">
+              {c.go}
+            </button>
+          </div>
+        )}
+      </div>
       <div className="text-ash/60">{touch ? (g.started ? c.touchHelp : c.touchStart) : g.started ? c.help : c.start}</div>
     </div>
   );

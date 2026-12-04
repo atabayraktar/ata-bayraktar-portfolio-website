@@ -349,6 +349,15 @@ export default function Terminal({ className = "" }: { className?: string }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // iOS Safari zooms into any input under 16px when it gets focus; maximum-scale=1 stops that zoom.
+  // iOS only: there pinch-zoom still works with it, while on Android it would block pinch-zoom too.
+  useEffect(() => {
+    const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    const meta = document.querySelector<HTMLMetaElement>('meta[name="viewport"]');
+    if (!ios || !meta || meta.content.includes("maximum-scale")) return;
+    meta.content += ", maximum-scale=1";
+  }, []);
+
   // after a game ends, hand the keyboard back to the prompt once it has re-mounted
   const played = useRef(false);
   useEffect(() => { if (!game && played.current) { played.current = false; field.current?.focus({ preventScroll: true }); } }, [game]);
