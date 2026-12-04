@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const title = t("title");
   const description = t("description");
   // PNG (not WebP): WhatsApp, LinkedIn and X only render JPEG/PNG previews. 1200x630 = the size they all crop to.
-  const image = { url: `/og/${l}.png`, width: 1200, height: 630, alt: title, type: "image/png" };
+  const image = { url: "/og/ata.png", width: 1200, height: 630, alt: title, type: "image/png" };
   return {
     metadataBase: new URL(site.url),
     // tab shows just the logo word; share cards (openGraph/twitter below) keep the full title
@@ -82,7 +82,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
     "@graph": [
       person,
       { "@type": "WebSite", "@id": `${site.url}/#website`, name: site.name, url: site.url, inLanguage: ["en", "tr"], publisher: { "@id": `${site.url}/#person` } },
-      { "@type": "ProfilePage", "@id": `${url}#page`, url, name: t("title"), description: t("description"), inLanguage: locale, isPartOf: { "@id": `${site.url}/#website` }, mainEntity: { "@id": `${site.url}/#person` }, primaryImageOfPage: `${site.url}/og/${locale}.png` },
+      { "@type": "ProfilePage", "@id": `${url}#page`, url, name: t("title"), description: t("description"), inLanguage: locale, isPartOf: { "@id": `${site.url}/#website` }, mainEntity: { "@id": `${site.url}/#person` }, primaryImageOfPage: `${site.url}/og/ata.png` },
     ],
   };
   return (

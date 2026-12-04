@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="public/og/en.png" alt="Ata Bayraktar, Front-End Developer" width="100%" />
+<img src="public/og/ata.png" alt="Ata Bayraktar" width="100%" />
 
 # ata@os:~$
 

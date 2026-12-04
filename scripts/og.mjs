@@ -1,5 +1,6 @@
-// Share-preview images (WhatsApp, LinkedIn, X, Slack...): public/og/en.png and public/og/tr.png, 1200x630.
-// Just the neon "ata" logo on black, the same mark as the favicon. Both locales get the same picture;
+// Share-preview images (WhatsApp, LinkedIn, X, Slack...): public/og/ata.png, 1200x630.
+// New image = new file name: LinkedIn and others cache the picture by URL, a changed picture at the old URL never shows.
+// Just the neon "ata" logo on black, the same mark as the favicon. Both locales use this one picture;
 // the title and description under it come from messages/*.json (meta).
 // PNG on purpose: WhatsApp and LinkedIn do not render WebP previews.
 // The logo sits in the centre so WhatsApp's square thumbnail crop still shows all of it.
@@ -34,7 +35,5 @@ const buf = await page.screenshot({ type: "png" });
 await browser.close();
 
 await mkdir(`${root}public/og`, { recursive: true });
-for (const locale of ["en", "tr"]) {
-  await writeFile(`${root}public/og/${locale}.png`, buf);
-  console.log(`public/og/${locale}.png ${(buf.length / 1024).toFixed(0)} KB`);
-}
+await writeFile(`${root}public/og/ata.png`, buf);
+console.log(`public/og/ata.png ${(buf.length / 1024).toFixed(0)} KB`);
