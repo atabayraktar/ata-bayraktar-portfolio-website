@@ -13,9 +13,10 @@ const DIRS: Record<string, P> = {
   ArrowRight: { x: 1, y: 0 }, d: { x: 1, y: 0 },
 };
 const COPY = {
-  en: { help: "arrows / wasd / swipe · q to quit", score: "score", best: "best", start: "press an arrow (or swipe) to start" },
-  tr: { help: "oklar / wasd / kaydır · çıkmak için q", score: "skor", best: "rekor", start: "başlamak için bir ok tuşuna bas (ya da kaydır)" },
+  en: { help: "arrows / wasd / swipe · q to quit", touchHelp: "swipe to steer · ✕ to quit", score: "score", best: "best", start: "press an arrow (or swipe) to start", touchStart: "swipe to start", quit: "quit snake" },
+  tr: { help: "oklar / wasd / kaydır · çıkmak için q", touchHelp: "yön için kaydır · çıkmak için ✕", score: "skor", best: "rekor", start: "başlamak için bir ok tuşuna bas (ya da kaydır)", touchStart: "başlamak için kaydır", quit: "yılandan çık" },
 };
+const isTouch = () => window.matchMedia("(pointer: coarse)").matches;
 const freeCell = (snake: P[]): P => {
   let p: P;
   do p = { x: Math.floor(Math.random() * W), y: Math.floor(Math.random() * H) };
@@ -26,6 +27,7 @@ const freeCell = (snake: P[]): P => {
 export default function TerminalSnake({ loc, onExit }: { loc: "tr" | "en"; onExit: (score: number) => void }) {
   const c = COPY[loc];
   const [best] = useState(() => Number(localStorage.getItem("ata-snake-best") ?? 0));
+  const [touch] = useState(isTouch);
   const [g, setG] = useState<Game>({ snake: [{ x: 6, y: 5 }, { x: 5, y: 5 }, { x: 4, y: 5 }], food: { x: 16, y: 5 }, score: 0, started: false, over: false });
   const dir = useRef<P>({ x: 1, y: 0 });
   const queued = useRef<P | null>(null);
@@ -39,6 +41,22 @@ export default function TerminalSnake({ loc, onExit }: { loc: "tr" | "en"; onExi
     localStorage.setItem("ata-snake-best", String(Math.max(best, g.score)));
     exit.current(g.score);
   }, [g.over, g.score, best]);
+
+  // touch screens: swipes steer the snake, so the page must not scroll until the game is closed
+  useEffect(() => {
+    if (!touch) return;
+    const html = document.documentElement;
+    const prev = [html.style.overflow, html.style.overscrollBehavior, document.body.style.overflow];
+    html.style.overflow = "hidden";
+    html.style.overscrollBehavior = "none";
+    document.body.style.overflow = "hidden";
+    const block = (e: TouchEvent) => { if (e.cancelable) e.preventDefault(); };
+    document.addEventListener("touchmove", block, { passive: false });
+    return () => {
+      document.removeEventListener("touchmove", block);
+      [html.style.overflow, html.style.overscrollBehavior, document.body.style.overflow] = prev;
+    };
+  }, [touch]);
 
   useEffect(() => {
     box.current?.focus({ preventScroll: true });
@@ -95,10 +113,25 @@ export default function TerminalSnake({ loc, onExit }: { loc: "tr" | "en"; onExi
   }
 
   return (
-    <div ref={box} tabIndex={0} aria-label="snake" className="mt-2 inline-block outline-none">
-      <div className="flex justify-between gap-6 text-ash/70"><span>{c.score} <span className="tn">{g.score}</span></span><span>{c.best} {Math.max(best, g.score)}</span></div>
+    <div ref={box} tabIndex={0} aria-label="snake" className="mt-2 inline-block touch-none select-none outline-none">
+      <div className="flex items-center justify-between gap-6 text-ash/70">
+        <span>{c.score} <span className="tn">{g.score}</span></span>
+        <span className="flex items-center gap-3">
+          {c.best} {Math.max(best, g.score)}
+          {touch && (
+            <button
+              type="button"
+              aria-label={c.quit}
+              onClick={() => setG((s) => ({ ...s, over: true }))}
+              className="-my-2 -mr-2 flex h-9 w-9 items-center justify-center border border-signal/40 text-bone active:bg-signal/20"
+            >
+              ✕
+            </button>
+          )}
+        </span>
+      </div>
       <div className="term-snake my-1 whitespace-pre border border-signal/30 px-2 py-1 leading-[1.15] tracking-[0.25em]">{rows}</div>
-      <div className="text-ash/60">{g.started ? c.help : c.start}</div>
+      <div className="text-ash/60">{touch ? (g.started ? c.touchHelp : c.touchStart) : g.started ? c.help : c.start}</div>
     </div>
   );
 }
