@@ -25,7 +25,7 @@
     "email": "Send an email",
     "locationLabel": "Location",
     "info1": "I'm a computer engineer from Yaşar University and I've been building front ends for over five years. I've led teams, set up project architectures and shipped products with React, Next.js and TypeScript.",
-    "info2": "Now I build full-stack with Claude Code, using my own multi-agent pipelines, skills and commands to deliver complete websites solo, with big-team quality. I value teamwork and ownership."
+    "info2": "Now I build full-stack with Claude Code, using my own multi-agent pipelines, skills and commands to deliver complete websites solo, with big-team quality."
   },
   "sections": {
     "experience": "experience",
