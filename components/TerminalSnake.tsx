@@ -68,6 +68,10 @@ export default function TerminalSnake({ loc, onExit }: { loc: "tr" | "en"; onExi
 
   useEffect(() => {
     if (!touch) box.current?.focus({ preventScroll: true });
+    // the terminal scrolls down when the game opens, but this component loads a moment later: scroll again now
+    // that the board exists, so the whole game (and the start button) shows inside the terminal
+    const log = box.current?.closest<HTMLElement>(".term-body");
+    if (log) log.scrollTop = log.scrollHeight;
     let started = false;
     const turn = (d: P) => {
       if (touch && !started) return; // on touch only the start button starts

@@ -32,6 +32,7 @@
 html {
   scrollbar-gutter: stable;
   background: var(--color-night);
+  overflow-x: clip; /* nothing may widen the page: iOS Safari would let it pan sideways */
 }
 html.lenis-stopped { overflow: hidden; }
 
@@ -158,6 +159,9 @@ a[data-tip], span[data-tip] { position: relative; }
   opacity: 0; transition: opacity 150ms; z-index: 5;
 }
 [data-tip][data-up]::after { top: auto; bottom: calc(100% + 8px); }
+/* the last social icon sits on the right edge of the page: its tooltip hangs left, or the (invisible) label
+   pokes past the screen and iOS Safari lets the whole page pan sideways */
+.icon-btn[data-tip]:last-child::after { left: auto; right: 0; translate: none; }
 .wip { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--color-signal); font-size: 0.6875rem; line-height: 1.2; }
 .wip-dot { width: 6px; height: 6px; border-radius: 1px; background: var(--color-signal); animation: wip 1.6s ease-in-out infinite; }
 @keyframes wip { 50% { opacity: 0.25; box-shadow: 0 0 8px var(--color-signal); } }
@@ -201,6 +205,7 @@ a[data-tip], span[data-tip] { position: relative; }
   transition: border-color 0.2s; font: inherit; resize: vertical; appearance: none;
 }
 .input::placeholder { color: #6a6a6a; }
+@media (pointer: coarse) { .input { font-size: 16px; } } /* under 16px iOS Safari zooms in on focus */
 .input:focus { outline: none; border-color: var(--color-signal); box-shadow: 0 0 14px rgb(167 139 250 / 0.25); }
 
 /* mobile menu */
