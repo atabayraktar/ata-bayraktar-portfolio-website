@@ -196,11 +196,11 @@ export default function ProjectCards({ groups, labels }: { groups: Group[]; labe
   );
   return (
     <>
-      <div className="flex flex-col gap-12">
+      <div className="flex flex-col gap-16">
         {groups.map((g) => (
           <div key={g.key}>
-            <h3 className="mb-5 text-[1rem]"><span className="text-signal" aria-hidden>&gt; </span>{g.title}</h3>
-            <ul className="hidden grid-cols-3 gap-x-5 gap-y-8 lg:grid">
+            <h3 className="mb-6 text-[1rem]"><span className="text-signal" aria-hidden>&gt; </span>{g.title}</h3>
+            <ul className="hidden grid-cols-3 gap-x-8 gap-y-12 lg:grid">
               {g.items.map((p) => <li key={p.slug} id={`project-${p.slug}`} data-project={p.slug} className="flex scroll-mt-28 rounded-sharp">{card(p)}</li>)}
             </ul>
             {/* phones and small tablets: one auto-rotating swiper per group, two cards side by side in landscape */}

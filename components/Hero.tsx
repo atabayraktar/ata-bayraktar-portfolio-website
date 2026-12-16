@@ -13,7 +13,7 @@ export default async function Hero() {
   const d = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
 
   return (
-    <section id="top" className="shell grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-5 pb-6 pt-24 sm:pt-28 fold:gap-x-6 land:flex land:flex-row land:flex-wrap land:items-start land:gap-8 lg:flex lg:flex-row lg:flex-wrap lg:items-start lg:gap-8">
+    <section id="top" className="shell grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-5 gap-y-6 pb-10 pt-24 sm:pt-32 fold:gap-x-8 land:flex land:flex-row land:flex-wrap land:items-start land:gap-10 lg:flex lg:flex-row lg:flex-wrap lg:items-start lg:gap-12">
       <div className="frame rise-solid relative aspect-[4/5] w-[6.5rem] shrink-0 fold:w-44 land:w-[272px] lg:w-[320px]">
         <Image src="/img/portrait.webp" alt={t("portraitAlt")} fill loading="eager" fetchPriority="high" sizes="(max-width:639px) 104px, (max-width:1023px) 272px, 320px" className="object-cover object-[50%_20%]" />
       </div>
@@ -30,11 +30,11 @@ export default async function Hero() {
         </p>
         </div>
         {/* w-0 + min-w-full: the text wraps to the column width set by the title/roles line instead of widening it */}
-        <div className="rise flex flex-col gap-2 text-[0.78rem] col-span-2 leading-relaxed text-ash land:mt-6 land:w-0 land:min-w-full lg:mt-6 lg:w-0 lg:min-w-full" style={d(160)}>
+        <div className="rise flex flex-col gap-3 text-[0.78rem] col-span-2 leading-relaxed text-ash land:mt-8 land:w-0 land:min-w-full lg:mt-8 lg:w-0 lg:min-w-full" style={d(160)}>
           <p>{t("info1")}</p>
           <p>{t("info2")}</p>
         </div>
-        <div className="rise flex flex-wrap items-center gap-3 col-span-2 land:mt-auto land:pt-6 lg:mt-auto lg:pt-6" style={d(240)}>
+        <div className="rise flex flex-wrap items-center gap-3 col-span-2 land:mt-auto land:pt-8 lg:mt-auto lg:pt-8" style={d(240)}>
           <SocialLinks className="contents" />
           <ContactModal />
         </div>

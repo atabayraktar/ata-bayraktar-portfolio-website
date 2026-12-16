@@ -21,7 +21,7 @@ export default async function Experience() {
     const logo = !b.img && !!p?.logo;
     return (
       <li key={`${b.slug}-${i}`}>
-        <ProjectLink slug={b.slug} className="neon flex h-full items-center gap-3 rounded-sharp border border-line bg-raised/70 p-2">
+        <ProjectLink slug={b.slug} className="neon flex h-full items-center gap-3 rounded-sharp border border-line bg-raised/70 p-2.5">
           <span className="frame block size-11 shrink-0 lg:size-14">
             {img
               ? <Image src={img} alt="" fill sizes="56px" className={logo ? "bg-[#f2f0ec] object-contain p-1" : "object-cover object-top"} />
@@ -43,27 +43,27 @@ export default async function Experience() {
     <Section id="experience" title={t("sections.experience")}>
       <ol className="flex flex-col divide-y divide-line/60">
         {experience.map((c, i) => (
-          <Reveal as="li" key={c.slug} delay={i * 50} className="rv grid gap-x-10 gap-y-3 py-10 first:pt-1 last:pb-0 sm:grid-cols-[19ch_minmax(0,1fr)] sm:py-14 sm:first:pt-1 sm:last:pb-0">
+          <Reveal as="li" key={c.slug} delay={i * 50} className="rv grid gap-x-12 gap-y-4 py-12 first:pt-1 last:pb-0 sm:grid-cols-[19ch_minmax(0,1fr)] sm:py-16 sm:first:pt-1 sm:last:pb-0">
             <div className="text-ash">
               <p>{c.period[l]}</p>
               <p className="mono">{c.type[l]} · {c.place[l]}</p>
             </div>
             <div className="min-w-0">
               <h3>{c.role[l]} <span className="font-normal text-ash">— {c.name[l]}</span></h3>
-              <ul className="mt-3 flex max-w-[84ch] flex-col gap-2 text-ash">
+              <ul className="mt-4 flex max-w-[84ch] flex-col gap-2.5 text-ash">
                 {c.points.map((p) => <li key={p.en} className="pl-[2ch] -indent-[2ch]"><span className="text-signal" aria-hidden>- </span>{p[l]}</li>)}
               </ul>
               {c.groups?.map((g, gi) => (
-                <div key={gi} className="mt-6">
-                  {g.label && <p className="mono mb-2 font-semibold"><span className="text-signal" aria-hidden>&gt; </span>{g.label}</p>}
-                  <ul className={`gap-3 lg:grid lg:grid-cols-[repeat(auto-fill,minmax(min(100%,14.5rem),16rem))] ${g.boxes.length > 4 ? "hidden" : "grid grid-cols-2"}`}>
+                <div key={gi} className="mt-8">
+                  {g.label && <p className="mono mb-3 font-semibold"><span className="text-signal" aria-hidden>&gt; </span>{g.label}</p>}
+                  <ul className={`gap-4 lg:grid lg:grid-cols-[repeat(auto-fill,minmax(min(100%,14.5rem),16rem))] ${g.boxes.length > 4 ? "hidden" : "grid grid-cols-2"}`}>
                     {g.boxes.map(mini)}
                   </ul>
                   {/* below lg, a long list becomes a swiper of 2x2 pages; short ones stay a two-column grid (above) */}
                   {g.boxes.length > 4 && (
                     <MobileSwiper>
                       {Array.from({ length: Math.ceil(g.boxes.length / 4) }, (_, pg) => (
-                        <ul key={pg} className="grid grid-cols-2 gap-3">{g.boxes.slice(pg * 4, pg * 4 + 4).map((b, i) => mini(b, pg * 4 + i))}</ul>
+                        <ul key={pg} className="grid grid-cols-2 gap-4">{g.boxes.slice(pg * 4, pg * 4 + 4).map((b, i) => mini(b, pg * 4 + i))}</ul>
                       ))}
                     </MobileSwiper>
                   )}

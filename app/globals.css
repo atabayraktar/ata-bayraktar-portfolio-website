@@ -60,8 +60,8 @@ h1, h2, h3 { font-weight: 700; line-height: 1.3; }
 }
 ::selection { background: var(--color-signal); color: var(--color-night); }
 
-.shell { padding-inline: clamp(20px, 4vw, 112px); }
-.section { padding-block: clamp(32px, 5vh, 56px); }
+.shell { padding-inline: clamp(24px, 5vw, 128px); }
+.section { padding-block: clamp(48px, 8vh, 96px); }
 .logo { font-family: var(--font-logo); font-weight: 800; letter-spacing: -0.02em; transition: text-shadow 150ms; }
 .logo:hover, .logo:focus-visible, .neon-t:hover, .neon-t:focus-visible { color: #E0AAFF; text-shadow: 0 0 2px rgb(224 170 255 / 0.95), 0 0 6px rgb(176 38 255 / 0.9), 0 0 14px rgb(157 78 221 / 0.8), 0 0 28px rgb(157 78 221 / 0.55), 0 0 48px rgb(176 38 255 / 0.35); animation: tube 200ms steps(1) 1; }
 @keyframes tube { 0% { opacity: 0.5; } 30% { opacity: 1; } 55% { opacity: 0.6; } 100% { opacity: 1; } }
@@ -257,7 +257,7 @@ html[data-switching] #main { opacity: 0.35; }
 
 /* back to top */
 /* sits centred in the left page gutter, outside the content column (which starts at the .shell padding) */
-.to-top { left: max(6px, calc((clamp(20px, 4vw, 112px) - 40px) / 2)); opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity 300ms ease, transform 400ms var(--ease-out-expo); }
+.to-top { left: max(6px, calc((clamp(24px, 5vw, 128px) - 40px) / 2)); opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity 300ms ease, transform 400ms var(--ease-out-expo); }
 .to-top[data-show] { opacity: 1; transform: none; pointer-events: auto; }
 
 .ad-swap { animation: ad-swap 420ms var(--ease-out-expo) both; }

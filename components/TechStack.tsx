@@ -8,11 +8,11 @@ export default async function TechStack() {
   const t = await getTranslations();
   return (
     <Section id="stack" title={t("sections.stack")}>
-      <Reveal className="rv flex flex-col gap-6">
+      <Reveal className="rv flex flex-col gap-8">
         {(Object.keys(stackGroups) as (keyof typeof stackGroups)[]).map((k) => (
           <div key={k}>
-            <h3 className="mono mb-2 font-semibold"><span className="text-signal" aria-hidden>&gt; </span>{t(`stack.${k}`)}</h3>
-            <ul className="flex flex-wrap gap-2">
+            <h3 className="mono mb-3 font-semibold"><span className="text-signal" aria-hidden>&gt; </span>{t(`stack.${k}`)}</h3>
+            <ul className="flex flex-wrap gap-3">
               {stackGroups[k].map((s) => (
                 <li key={s.name}>
                   <span role="img" className="tile neon" tabIndex={0} aria-label={s.name} data-tip={s.name}>

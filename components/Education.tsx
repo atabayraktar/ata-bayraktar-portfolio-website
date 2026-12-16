@@ -10,22 +10,22 @@ const modules = {
 export default async function Education() {
   const t = await getTranslations();
   const l = (await getLocale()) as "tr" | "en";
-  const h = (s: string) => <h3 className="mb-3 text-[1rem]"><span className="text-signal" aria-hidden>&gt; </span>{s}</h3>;
+  const h = (s: string) => <h3 className="mb-4 text-[1rem]"><span className="text-signal" aria-hidden>&gt; </span>{s}</h3>;
   return (
     <Section id="education" title={t("sections.education")} quiet>
-      <Reveal className="rv grid gap-x-12 gap-y-8 md:grid-cols-2">
+      <Reveal className="rv grid gap-x-16 gap-y-12 md:grid-cols-2">
         <div>
           {h(t("sections.education"))}
           <p className="font-semibold">{t("education.at")}</p>
           <p>{t("education.degree")}</p>
           <p className="text-ash">{t("education.years")}</p>
-          <p className="mt-2 max-w-[56ch] text-ash">{t("education.courses")}</p>
+          <p className="mt-3 max-w-[56ch] text-ash">{t("education.courses")}</p>
         </div>
         <div>
           {h(t("sections.certificates"))}
           <p className="font-semibold">{t("education.cert")} <span className="font-normal text-ash">— {t("education.certTitle")}</span></p>
           <p className="text-ash">{t("education.certMeta")}</p>
-          <ul className="mono mt-2 flex flex-col gap-1 text-ash">
+          <ul className="mono mt-3 flex flex-col gap-1.5 text-ash">
             {modules[l].map((m) => <li key={m} className="pl-[2ch] -indent-[2ch]"><span className="text-signal" aria-hidden>- </span>{m}</li>)}
           </ul>
         </div>
