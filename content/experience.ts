@@ -30,7 +30,7 @@ export const experience: Company[] = [
       { tr: "Shopify mağazaları kuruyor ve yeniliyorum (tema özelleştirme, arayüz).", en: "I build and redesign Shopify stores (theme customisation, UI)." },
       { tr: "Claude Code ile kendi AI destekli geliştirme hattını (planlayıcı, geliştirici, gözden geçirici) her projede geliştiriyorum; front-end'den full-stack'e bu sayede geçtim. Firebase Hosting ve Shopify'a yayınlıyorum.", en: "I refine my own AI-assisted pipeline with Claude Code (planner, developer, reviewer) on every project, which took me from front-end to full-stack. I deploy on Firebase Hosting and Shopify." },
     ],
-    groups: [{ boxes: ["gizem-sinmaz", "ekin-nohutcu", "vision-detail", "nip-mimarlik", "postacilar-yapi", "sienna-art-studio", "k2-legal", "soft-tension-lab", "dentilion"].map((slug) => ({ slug })) }],
+    groups: [{ boxes: ["vision-detail", "nip-mimarlik", "sienna-art-studio", "k2-legal", "dentilion", "gizem-sinmaz", "postacilar-yapi", "ekin-nohutcu", "soft-tension-lab"].map((slug) => ({ slug })) }],
   },
   {
     slug: "kizlarsoruyor",
